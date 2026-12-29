@@ -59,7 +59,7 @@
             android:layout_weight="0.5" />
 
         <Button
-            android:id="@+id/button2"
+            android:id="@+id/btnEquipment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Click to choose equipment and extras!" />
@@ -70,7 +70,7 @@
             android:layout_weight="0.5" />
 
         <Button
-            android:id="@+id/button4"
+            android:id="@+id/btnPersonalMsg"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Click for a personal message!" />
@@ -81,7 +81,7 @@
             android:layout_weight="0.5" />
 
         <Button
-            android:id="@+id/button5"
+            android:id="@+id/btnReset"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Reset plan" />
