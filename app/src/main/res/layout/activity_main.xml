@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/llMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
@@ -51,6 +51,7 @@
             android:id="@+id/btnType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:onClick="setType"
             android:text="Click to choose your type of night out!" />
 
         <Space
@@ -62,6 +63,7 @@
             android:id="@+id/btnEquipment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:onClick="setExtras"
             android:text="Click to choose equipment and extras!" />
 
         <Space
@@ -73,6 +75,7 @@
             android:id="@+id/btnPersonalMsg"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:onClick="showPersonalMsg"
             android:text="Click for a personal message!" />
 
         <Space
