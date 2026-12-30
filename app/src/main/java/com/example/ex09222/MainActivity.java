@@ -2,9 +2,12 @@ package com.example.ex09222;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -12,6 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -39,6 +43,37 @@ boolean[] extrasFlags = {false, false, false, false};
         btnPersonalMsg = findViewById(R.id.btnPersonalMsg);
         btnReset = findViewById(R.id.btnReset);
         llMain = findViewById(R.id.llMain);
+    }
+
+    /**
+     * Displays the main.xml file options menu in the res/menu folder.
+     * @param menu  The menu to display in.
+     * @return      True if the process of initializing the menu with the options in the aforementioned file was successful, false otherwise
+     */
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu)
+    {
+        getMenuInflater().inflate(R.menu.main,menu);
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    /**
+     * Creates an intent if the user wants to go to CreditsActivity.
+     * @param item  The MenuItem selected in the options menu.
+     * @return      True if the MenuItem was handled, false otherwise
+     */
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item)
+    {
+        int id = item.getItemId();
+
+        if(id == R.id.miCredits)
+        {
+            Intent si = new Intent(this, CreditsActivity.class);
+            startActivity(si);
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
     public void setType(View view) {
