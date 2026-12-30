@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
  * Activity for displaying credits.
  *
  * @author Lavi Vainer
- * @since 22/12/2026
+ * @since 30/12/2026
  * @version 1.0
  */
 public class CreditsActivity extends AppCompatActivity {

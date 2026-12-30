@@ -24,14 +24,20 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.Arrays;
 
+/**
+ * Activity for allowing a user to plan a night out.
+ *
+ * @author Lavi Vainer
+ * @since 30/12/2026
+ * @version 1.0
+ */
 public class MainActivity extends AppCompatActivity {
-TextView tvType, tvEquipment;
-Button btnType, btnEquipment, btnPersonalMsg, btnReset;
-LinearLayout llMain;
-final int[] colors = {Color.rgb(231, 91, 12), Color.rgb(250, 100, 252), Color.rgb(85, 172, 61), Color.rgb(56, 0, 78)};
-final String[] types = {"Movie", "Restaurant", "Show", "Night Trip"};
-final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
-boolean[] extrasFlags = {false, false, false, false};
+    private TextView tvType, tvEquipment;
+    private LinearLayout llMain;
+    private final int[] colors = {Color.rgb(231, 91, 12), Color.rgb(250, 100, 252), Color.rgb(85, 172, 61), Color.rgb(56, 0, 78)};
+    private final String[] types = {"Movie", "Restaurant", "Show", "Night Trip"};
+    private final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
+    private final boolean[] extrasFlags = {false, false, false, false};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,10 +46,6 @@ boolean[] extrasFlags = {false, false, false, false};
 
         tvType = findViewById(R.id.tvType);
         tvEquipment = findViewById(R.id.tvEquipment);
-        btnType = findViewById(R.id.btnType);
-        btnEquipment = findViewById(R.id.btnEquipment);
-        btnPersonalMsg = findViewById(R.id.btnPersonalMsg);
-        btnReset = findViewById(R.id.btnReset);
         llMain = findViewById(R.id.llMain);
     }
 
@@ -78,10 +80,15 @@ boolean[] extrasFlags = {false, false, false, false};
         return super.onOptionsItemSelected(item);
     }
 
+    /**
+     * Creates and shows the user an alert dialog that allows them to set a type for their night out.
+     * @param view  The view that triggered the method
+     */
     public void setType(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
         adb.setCancelable(false);
         adb.setTitle("Select Type:");
+
         adb.setItems(types, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
@@ -89,26 +96,36 @@ boolean[] extrasFlags = {false, false, false, false};
                 llMain.setBackgroundColor(colors[i]);
             }
         });
+
         adb.setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 dialogInterface.cancel();
             }
         });
+
         AlertDialog ad = adb.create();
         ad.show();
     }
 
+    /**
+     * Creates and shows the user an alert dialog that allows them to choose extras for their night out.
+     * @param view  The view that triggered the method
+     */
     public void setExtras(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
         adb.setCancelable(false);
         adb.setTitle("Select Extras:");
+
+        // Initially, I set the second parameter to null, as shown in the presentation
+        // After I noticed the array flags kept getting mixed up, I looked up each parameter and found out about the second one, which is meant to show the current choices
         adb.setMultiChoiceItems(extras, extrasFlags, new DialogInterface.OnMultiChoiceClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i, boolean b) {
                 extrasFlags[i] = b;
             }
         });
+
         adb.setPositiveButton("OK", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
@@ -117,30 +134,41 @@ boolean[] extrasFlags = {false, false, false, false};
                 {
                     if(extrasFlags[j]) update += extras[j] + ", ";
                 }
+
+                // Trailing comma removal
                 update = update.stripTrailing();
                 if(update.charAt(update.length() - 1) == ',')
                     update = update.substring(0, update.length() - 1);
+
                 tvEquipment.setText(update);
             }
         });
+
         adb.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 dialogInterface.cancel();
             }
         });
+
         AlertDialog ad = adb.create();
         ad.show();
     }
 
+    /**
+     * Creates and shows the user an alert dialog that allows them to generate a personalized message with their name.
+     * @param view  The view that triggered the method
+     */
     public void showPersonalMsg(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
         adb.setCancelable(false);
         adb.setTitle("Personal Message");
+
         final EditText et = new EditText(this);
         et.setInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME);
         et.setHint("Type text here");
         adb.setView(et);
+
         adb.setPositiveButton("OK", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
@@ -148,21 +176,28 @@ boolean[] extrasFlags = {false, false, false, false};
                 Toast.makeText(MainActivity.this, "Enjoy your night out, " + name + "!", Toast.LENGTH_LONG).show();
             }
         });
+
         adb.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 dialogInterface.cancel();
             }
         });
+
         AlertDialog ad = adb.create();
         ad.show();
     }
 
+    /**
+     * Creates and shows the user an alert dialog that allows them to reset their night out plan.
+     * @param view  The view that triggered the method
+     */
     public void reset(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
         adb.setCancelable(false);
         adb.setTitle("Reset plan");
         adb.setMessage("Are you sure you'd like to reset your choices?");
+
         adb.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
@@ -172,6 +207,7 @@ boolean[] extrasFlags = {false, false, false, false};
                 Toast.makeText(MainActivity.this, "Reset successful", Toast.LENGTH_LONG).show();
             }
         });
+        
         adb.setNegativeButton("No", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
