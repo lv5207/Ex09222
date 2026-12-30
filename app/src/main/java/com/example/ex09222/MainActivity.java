@@ -4,10 +4,13 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -39,7 +42,7 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
 
     public void setType(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
-        adb.setTitle("Select the type of night out:");
+        adb.setTitle("Select Type:");
         adb.setItems(types, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
@@ -54,7 +57,7 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
     public void setExtras(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
         adb.setCancelable(false);
-        adb.setTitle("Select extras:");
+        adb.setTitle("Select Extras:");
         boolean[] extrasFlags = {false, false, false, false};
         adb.setMultiChoiceItems(extras, null, new DialogInterface.OnMultiChoiceClickListener() {
             @Override
@@ -78,6 +81,24 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 dialogInterface.cancel();
+            }
+        });
+        AlertDialog ad = adb.create();
+        ad.show();
+    }
+
+    public void showPersonalMsg(View view) {
+        AlertDialog.Builder adb = new AlertDialog.Builder(this);
+        adb.setTitle("Personal Message");
+        final EditText et = new EditText(this);
+        et.setInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME);
+        et.setHint("Type text here");
+        adb.setView(et);
+        adb.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                String name = et.getText().toString();
+                Toast.makeText(MainActivity.this, "Enjoy your night out, " + name + "!", Toast.LENGTH_LONG).show();
             }
         });
         AlertDialog ad = adb.create();
