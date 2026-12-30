@@ -25,6 +25,7 @@ LinearLayout llMain;
 final int[] colors = {Color.rgb(231, 91, 12), Color.rgb(250, 100, 252), Color.rgb(85, 172, 61), Color.rgb(56, 0, 78)};
 final String[] types = {"Movie", "Restaurant", "Show", "Night Trip"};
 final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
+boolean[] extrasFlags = {false, false, false, false};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,12 +43,19 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
 
     public void setType(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
+        adb.setCancelable(false);
         adb.setTitle("Select Type:");
         adb.setItems(types, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 tvType.setText("Type: " + types[i]);
                 llMain.setBackgroundColor(colors[i]);
+            }
+        });
+        adb.setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                dialogInterface.cancel();
             }
         });
         AlertDialog ad = adb.create();
@@ -58,8 +66,7 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
         adb.setCancelable(false);
         adb.setTitle("Select Extras:");
-        boolean[] extrasFlags = {false, false, false, false};
-        adb.setMultiChoiceItems(extras, null, new DialogInterface.OnMultiChoiceClickListener() {
+        adb.setMultiChoiceItems(extras, extrasFlags, new DialogInterface.OnMultiChoiceClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i, boolean b) {
                 extrasFlags[i] = b;
@@ -68,13 +75,15 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
         adb.setPositiveButton("OK", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
-                tvEquipment.setText("");
+                String update = "Extras: ";
                 for(int j = 0; j < extras.length; j++)
                 {
-                    String curr = tvEquipment.getText().toString();
-                    String upd = curr + (curr.isEmpty() ? "Extras: " : ", ") + extras[j];
-                    if(extrasFlags[j]) tvEquipment.setText(upd);
+                    if(extrasFlags[j]) update += extras[j] + ", ";
                 }
+                update = update.stripTrailing();
+                if(update.charAt(update.length() - 1) == ',')
+                    update = update.substring(0, update.length() - 1);
+                tvEquipment.setText(update);
             }
         });
         adb.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
@@ -89,6 +98,7 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
 
     public void showPersonalMsg(View view) {
         AlertDialog.Builder adb = new AlertDialog.Builder(this);
+        adb.setCancelable(false);
         adb.setTitle("Personal Message");
         final EditText et = new EditText(this);
         et.setInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME);
@@ -99,6 +109,37 @@ final String[] extras = {"Portable Camera", "Snacks", "Drinks", "Sleeping Bag"};
             public void onClick(DialogInterface dialogInterface, int i) {
                 String name = et.getText().toString();
                 Toast.makeText(MainActivity.this, "Enjoy your night out, " + name + "!", Toast.LENGTH_LONG).show();
+            }
+        });
+        adb.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                dialogInterface.cancel();
+            }
+        });
+        AlertDialog ad = adb.create();
+        ad.show();
+    }
+
+    public void reset(View view) {
+        AlertDialog.Builder adb = new AlertDialog.Builder(this);
+        adb.setCancelable(false);
+        adb.setTitle("Reset plan");
+        adb.setMessage("Are you sure you'd like to reset your choices?");
+        adb.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                llMain.setBackgroundColor(Color.rgb(255, 255, 255));
+                tvEquipment.setText(""); tvType.setText("");
+                for(int j = 0; i < extrasFlags.length; j++)
+                    extrasFlags[j] = false;
+                Toast.makeText(MainActivity.this, "Reset successful", Toast.LENGTH_LONG).show();
+            }
+        });
+        adb.setNegativeButton("No", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                dialogInterface.cancel();
             }
         });
         AlertDialog ad = adb.create();
