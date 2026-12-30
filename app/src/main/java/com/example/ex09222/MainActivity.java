@@ -22,6 +22,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Arrays;
+
 public class MainActivity extends AppCompatActivity {
 TextView tvType, tvEquipment;
 Button btnType, btnEquipment, btnPersonalMsg, btnReset;
@@ -165,9 +167,8 @@ boolean[] extrasFlags = {false, false, false, false};
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 llMain.setBackgroundColor(Color.rgb(255, 255, 255));
-                tvEquipment.setText(""); tvType.setText("");
-                for(int j = 0; i < extrasFlags.length; j++)
-                    extrasFlags[j] = false;
+                tvEquipment.setText("Extras: "); tvType.setText("Type: ");
+                Arrays.fill(extrasFlags, false);
                 Toast.makeText(MainActivity.this, "Reset successful", Toast.LENGTH_LONG).show();
             }
         });

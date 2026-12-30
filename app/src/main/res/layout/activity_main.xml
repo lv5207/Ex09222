@@ -35,12 +35,14 @@
         <TextView
             android:id="@+id/tvType"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="Type: " />
 
         <TextView
             android:id="@+id/tvEquipment"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="Extras: " />
 
         <Space
             android:layout_width="match_parent"
